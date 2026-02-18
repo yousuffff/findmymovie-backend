@@ -9,7 +9,6 @@ const app = express();
 app.use(cors());
 
 const PORT = 5000;
-// const TMDB_TOKEN = import.meta.env.VITE_TMDB_TOKEN;
 const TMDB_TOKEN = process.env.TMDB_TOKEN;
 
 // Search or Discover Movies
@@ -29,9 +28,7 @@ app.get("/api/movies", async (req, res) => {
 
     res.json(response.data);
   } catch (error) {
-    console.log("MESSAGE:", error.message);
-    console.log("CODE:", error.code);
-    console.log("STACK:", error.stack);
+    console.error(error.message);
     res.status(500).json({ error: "Failed to fetch movies" });
   }
 });
@@ -45,7 +42,7 @@ app.get("/api/movie/:id", async (req, res) => {
       `https://api.themoviedb.org/3/movie/${id}`,
       {
         headers: {
-          Authorization: `Bearer ${process.env.TMDB_TOKEN}`,
+          Authorization: `Bearer ${TMDB_TOKEN}`,
         },
       },
     );
